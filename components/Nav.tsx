@@ -16,13 +16,21 @@ export default function Nav() {
         {["About", "Listen", "Connect"].map((item) => (
           <li key={item}>
             <a
-              href={`#${item.toLowerCase()}`}
+              href={`/#${item.toLowerCase()}`}
               className="text-white/75 hover:text-white text-[13px] font-medium tracking-[1.5px] uppercase transition-colors duration-200"
             >
               {item}
             </a>
           </li>
         ))}
+        <li>
+          <a
+            href="/resources"
+            className="text-white/75 hover:text-white text-[13px] font-medium tracking-[1.5px] uppercase transition-colors duration-200"
+          >
+            Resources
+          </a>
+        </li>
       </ul>
     </nav>
   );
