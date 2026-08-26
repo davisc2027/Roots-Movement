@@ -76,6 +76,71 @@ function Field({
 }
 
 /* ─────────────────────────────────────────
+   DETAIL ICONS — inline SVG, navy monochrome
+───────────────────────────────────────── */
+
+function DetailIcon({
+  label,
+  size = 18,
+  color = "rgba(26,45,74,0.65)",
+}: {
+  label: string;
+  size?: number | string;
+  color?: string;
+}) {
+  const p = {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: color,
+    strokeWidth: 1.75,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    style: { width: size, height: size, display: "block", flexShrink: 0 },
+  };
+  switch (label) {
+    case "Date":
+      return (
+        <svg {...p}>
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+      );
+    case "Time":
+      return (
+        <svg {...p}>
+          <circle cx="12" cy="12" r="9" />
+          <polyline points="12 7 12 12 15 14" />
+        </svg>
+      );
+    case "Location":
+      return (
+        <svg {...p}>
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+          <circle cx="12" cy="9" r="2.5" />
+        </svg>
+      );
+    case "Hosted By":
+      return (
+        <svg {...p}>
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+      );
+    case "Contact":
+      return (
+        <svg {...p}>
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+          <polyline points="22,6 12,13 2,6" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
+
+/* ─────────────────────────────────────────
    HIDDEN PRINT TARGETS — captured by html2canvas
    Fixed px dimensions = exact print output
 ───────────────────────────────────────── */
@@ -191,14 +256,16 @@ function FlyerPrint({
         {/* Details */}
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           {[
-            ["📅", "Date", f.date],
-            ["🕖", "Time", f.time],
-            ["📍", "Location", f.location],
-            ["👤", "Hosted By", f.host],
-            ["✉️", "Contact", f.contact],
-          ].map(([icon, label, value]) => (
+            ["Date", f.date],
+            ["Time", f.time],
+            ["Location", f.location],
+            ["Hosted By", f.host],
+            ["Contact", f.contact],
+          ].map(([label, value]) => (
             <div key={label} style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
-              <span style={{ fontSize: 16, lineHeight: 1, marginTop: 14, flexShrink: 0 }}>{icon}</span>
+              <div style={{ marginTop: 12, flexShrink: 0 }}>
+                <DetailIcon label={label} size={18} />
+              </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
                 <div
                   style={{
@@ -352,9 +419,11 @@ function FlyerPreview({ f }: { f: FlyerFields }) {
         <div style={{ color: "rgba(26,45,74,0.6)", fontSize: "clamp(7px,1.4vw,11px)", fontStyle: "italic" }}>{f.topic}</div>
         <div style={{ height: 1, background: "rgba(26,45,74,0.15)" }} />
         <div style={{ display: "flex", flexDirection: "column", gap: "2%" }}>
-          {[["📅","Date", f.date], ["🕖","Time", f.time], ["📍","Location", f.location], ["👤","Hosted By", f.host], ["✉️","Contact", f.contact]].map(([icon, label, value]) => (
+          {[["Date", f.date], ["Time", f.time], ["Location", f.location], ["Hosted By", f.host], ["Contact", f.contact]].map(([label, value]) => (
             <div key={label} style={{ display: "flex", alignItems: "flex-start", gap: "2%" }}>
-              <span style={{ fontSize: "clamp(6px,1.2vw,10px)", flexShrink: 0, marginTop: "0.2em" }}>{icon}</span>
+              <div style={{ marginTop: "0.15em", flexShrink: 0 }}>
+                <DetailIcon label={label} size="clamp(8px,1.4vw,12px)" />
+              </div>
               <div>
                 <div style={{ color: "rgba(26,45,74,0.4)", fontSize: "clamp(4px,0.8vw,7px)", letterSpacing: "0.25em", textTransform: "uppercase", fontWeight: 700 }}>{label}</div>
                 <div style={{ color: "#1a2d4a", fontSize: "clamp(7px,1.4vw,11px)", fontWeight: 600 }}>{value}</div>
