@@ -191,26 +191,29 @@ function FlyerPrint({
         {/* Details */}
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           {[
-            ["Date", f.date],
-            ["Time", f.time],
-            ["Location", f.location],
-            ["Hosted By", f.host],
-            ["Contact", f.contact],
-          ].map(([label, value]) => (
-            <div key={label} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-              <div
-                style={{
-                  color: "rgba(26,45,74,0.4)",
-                  fontSize: 10,
-                  letterSpacing: 3,
-                  textTransform: "uppercase",
-                  fontWeight: 700,
-                }}
-              >
-                {label}
-              </div>
-              <div style={{ color: "#1a2d4a", fontSize: 16, fontWeight: 600 }}>
-                {value}
+            ["📅", "Date", f.date],
+            ["🕖", "Time", f.time],
+            ["📍", "Location", f.location],
+            ["👤", "Hosted By", f.host],
+            ["✉️", "Contact", f.contact],
+          ].map(([icon, label, value]) => (
+            <div key={label} style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
+              <span style={{ fontSize: 16, lineHeight: 1, marginTop: 14, flexShrink: 0 }}>{icon}</span>
+              <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
+                <div
+                  style={{
+                    color: "rgba(26,45,74,0.4)",
+                    fontSize: 10,
+                    letterSpacing: 3,
+                    textTransform: "uppercase",
+                    fontWeight: 700,
+                  }}
+                >
+                  {label}
+                </div>
+                <div style={{ color: "#1a2d4a", fontSize: 16, fontWeight: 600 }}>
+                  {value}
+                </div>
               </div>
             </div>
           ))}
@@ -349,10 +352,13 @@ function FlyerPreview({ f }: { f: FlyerFields }) {
         <div style={{ color: "rgba(26,45,74,0.6)", fontSize: "clamp(7px,1.4vw,11px)", fontStyle: "italic" }}>{f.topic}</div>
         <div style={{ height: 1, background: "rgba(26,45,74,0.15)" }} />
         <div style={{ display: "flex", flexDirection: "column", gap: "2%" }}>
-          {[["Date", f.date], ["Time", f.time], ["Location", f.location], ["Hosted By", f.host], ["Contact", f.contact]].map(([label, value]) => (
-            <div key={label}>
-              <div style={{ color: "rgba(26,45,74,0.4)", fontSize: "clamp(4px,0.8vw,7px)", letterSpacing: "0.25em", textTransform: "uppercase", fontWeight: 700 }}>{label}</div>
-              <div style={{ color: "#1a2d4a", fontSize: "clamp(7px,1.4vw,11px)", fontWeight: 600 }}>{value}</div>
+          {[["📅","Date", f.date], ["🕖","Time", f.time], ["📍","Location", f.location], ["👤","Hosted By", f.host], ["✉️","Contact", f.contact]].map(([icon, label, value]) => (
+            <div key={label} style={{ display: "flex", alignItems: "flex-start", gap: "2%" }}>
+              <span style={{ fontSize: "clamp(6px,1.2vw,10px)", flexShrink: 0, marginTop: "0.2em" }}>{icon}</span>
+              <div>
+                <div style={{ color: "rgba(26,45,74,0.4)", fontSize: "clamp(4px,0.8vw,7px)", letterSpacing: "0.25em", textTransform: "uppercase", fontWeight: 700 }}>{label}</div>
+                <div style={{ color: "#1a2d4a", fontSize: "clamp(7px,1.4vw,11px)", fontWeight: 600 }}>{value}</div>
+              </div>
             </div>
           ))}
         </div>
