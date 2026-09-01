@@ -1,3 +1,5 @@
+import PrayerModal from "@/components/PrayerModal";
+
 export default function Nav() {
   return (
     <nav
@@ -30,6 +32,9 @@ export default function Nav() {
           >
             Resources
           </a>
+        </li>
+        <li>
+          <PrayerModal />
         </li>
       </ul>
     </nav>

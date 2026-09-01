@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 
 type Template = "flyer" | "card";
@@ -148,9 +148,11 @@ function DetailIcon({
 function FlyerPrint({
   f,
   printRef,
+  qr,
 }: {
   f: FlyerFields;
   printRef: React.RefObject<HTMLDivElement | null>;
+  qr: string;
 }) {
   // 816 × 1056 px = 8.5 × 11 in @ 96 dpi
   return (
@@ -289,30 +291,41 @@ function FlyerPrint({
         {/* Divider */}
         <div style={{ height: 1, background: "rgba(26,45,74,0.15)", margin: "40px 0 32px" }} />
 
-        {/* Verse */}
-        <div style={{ textAlign: "center" }}>
-          <div
-            style={{
-              color: "rgba(26,45,74,0.55)",
-              fontSize: 12,
-              fontStyle: "italic",
-              lineHeight: 1.75,
-              marginBottom: 8,
-            }}
-          >
-            "So then, just as you received Christ Jesus as Lord, continue to live your lives in him,
-            rooted and built up in him, strengthened in the faith as you were taught…"
+        {/* Verse + QR row */}
+        <div style={{ display: "flex", alignItems: "flex-end", gap: 24 }}>
+          <div style={{ flex: 1, textAlign: "left" }}>
+            <div
+              style={{
+                color: "rgba(26,45,74,0.55)",
+                fontSize: 12,
+                fontStyle: "italic",
+                lineHeight: 1.75,
+                marginBottom: 8,
+              }}
+            >
+              "So then, just as you received Christ Jesus as Lord, continue to live your lives in him,
+              rooted and built up in him, strengthened in the faith as you were taught…"
+            </div>
+            <div
+              style={{
+                color: "rgba(26,45,74,0.3)",
+                fontSize: 10,
+                letterSpacing: 3,
+                textTransform: "uppercase",
+              }}
+            >
+              Colossians 2:6–7
+            </div>
           </div>
-          <div
-            style={{
-              color: "rgba(26,45,74,0.3)",
-              fontSize: 10,
-              letterSpacing: 3,
-              textTransform: "uppercase",
-            }}
-          >
-            Colossians 2:6–7
-          </div>
+          {qr && (
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, flexShrink: 0 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={qr} alt="QR code" width={80} height={80} style={{ borderRadius: 6 }} />
+              <div style={{ color: "rgba(26,45,74,0.3)", fontSize: 8, letterSpacing: 2, textTransform: "uppercase" }}>
+                rootsmovement.org
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -322,9 +335,11 @@ function FlyerPrint({
 function CardPrint({
   c,
   printRef,
+  qr,
 }: {
   c: CardFields;
   printRef: React.RefObject<HTMLDivElement | null>;
+  qr: string;
 }) {
   // 336 × 192 px = 3.5 × 2 in @ 96 dpi
   return (
@@ -354,7 +369,7 @@ function CardPrint({
         style={{ borderRadius: "50%", flexShrink: 0 }}
       />
       <div style={{ width: 1, alignSelf: "stretch", background: "rgba(255,255,255,0.15)", margin: "20px 0" }} />
-      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 10 }}>
         <div>
           <div style={{ color: "#fff", fontSize: 16, fontWeight: 800 }}>{c.name}</div>
           <div style={{ color: "rgba(255,255,255,0.4)", fontSize: 9, letterSpacing: 2, textTransform: "uppercase", marginTop: 3 }}>
@@ -370,6 +385,12 @@ function CardPrint({
           rootsmovement.org
         </div>
       </div>
+      {qr && (
+        <div style={{ flexShrink: 0 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={qr} alt="QR" width={52} height={52} style={{ borderRadius: 4, opacity: 0.85 }} />
+        </div>
+      )}
     </div>
   );
 }
@@ -378,7 +399,7 @@ function CardPrint({
    VISIBLE PREVIEW (responsive, for the UI)
 ───────────────────────────────────────── */
 
-function FlyerPreview({ f }: { f: FlyerFields }) {
+function FlyerPreview({ f, qr }: { f: FlyerFields; qr: string }) {
   return (
     <div
       className="relative w-full overflow-hidden"
@@ -432,15 +453,26 @@ function FlyerPreview({ f }: { f: FlyerFields }) {
           ))}
         </div>
         <div style={{ height: 1, background: "rgba(26,45,74,0.15)" }} />
-        <div style={{ textAlign: "center", color: "rgba(26,45,74,0.5)", fontSize: "clamp(5px,0.9vw,8px)", fontStyle: "italic", lineHeight: 1.7 }}>
-          "…rooted and built up in him, strengthened in the faith…" — Col 2:6–7
+        <div style={{ display: "flex", alignItems: "flex-end", gap: "3%" }}>
+          <div style={{ flex: 1, color: "rgba(26,45,74,0.5)", fontSize: "clamp(5px,0.9vw,8px)", fontStyle: "italic", lineHeight: 1.7 }}>
+            "…rooted and built up in him, strengthened in the faith…" — Col 2:6–7
+          </div>
+          {qr && (
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "1%", flexShrink: 0 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={qr} alt="QR" style={{ width: "clamp(28px,5vw,42px)", height: "clamp(28px,5vw,42px)", borderRadius: 3 }} />
+              <div style={{ color: "rgba(26,45,74,0.3)", fontSize: "clamp(4px,0.7vw,6px)", letterSpacing: "0.2em", textTransform: "uppercase" }}>
+                rootsmovement.org
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
   );
 }
 
-function CardPreview({ c }: { c: CardFields }) {
+function CardPreview({ c, qr }: { c: CardFields; qr: string }) {
   return (
     <div style={{ maxWidth: 420, margin: "0 auto" }}>
       <div
@@ -458,7 +490,7 @@ function CardPreview({ c }: { c: CardFields }) {
       >
         <Image src="/roots-logo.png" alt="Roots" width={56} height={56} className="rounded-full flex-shrink-0" />
         <div style={{ width: 1, alignSelf: "stretch", background: "rgba(255,255,255,0.15)", margin: "14% 0" }} />
-        <div style={{ display: "flex", flexDirection: "column", gap: "8%" }}>
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "8%" }}>
           <div>
             <div style={{ color: "#fff", fontSize: "clamp(10px,2vw,14px)", fontWeight: 800 }}>{c.name}</div>
             <div style={{ color: "rgba(255,255,255,0.4)", fontSize: "clamp(5px,1vw,8px)", letterSpacing: "0.2em", textTransform: "uppercase", marginTop: 3 }}>{c.community}</div>
@@ -472,6 +504,12 @@ function CardPreview({ c }: { c: CardFields }) {
             rootsmovement.org
           </div>
         </div>
+        {qr && (
+          <div style={{ flexShrink: 0, display: "flex", alignItems: "center" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={qr} alt="QR" style={{ width: "clamp(28px,6vw,44px)", height: "clamp(28px,6vw,44px)", borderRadius: 3, opacity: 0.8 }} />
+          </div>
+        )}
       </div>
       <p className="text-[12px] text-center mt-3" style={{ color: "rgba(26,45,74,0.4)" }}>
         Print on standard business card stock (3.5" × 2")
@@ -489,9 +527,20 @@ export default function TemplateEditor() {
   const [flyer, setFlyer] = useState<FlyerFields>(defaultFlyer);
   const [card, setCard] = useState<CardFields>(defaultCard);
   const [downloading, setDownloading] = useState(false);
+  const [qrDataUrl, setQrDataUrl] = useState<string>("");
 
   const flyerPrintRef = useRef<HTMLDivElement>(null);
   const cardPrintRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    import("qrcode").then((QRCode) => {
+      QRCode.default.toDataURL("https://rootsmovement.org", {
+        width: 160,
+        margin: 1,
+        color: { dark: "#1a2d4a", light: "#c8dfe8" },
+      }).then(setQrDataUrl);
+    });
+  }, []);
 
   async function download() {
     setDownloading(true);
@@ -529,8 +578,8 @@ export default function TemplateEditor() {
   return (
     <div className="max-w-[1200px] mx-auto">
       {/* Hidden print targets */}
-      <FlyerPrint f={flyer} printRef={flyerPrintRef} />
-      <CardPrint c={card} printRef={cardPrintRef} />
+      <FlyerPrint f={flyer} printRef={flyerPrintRef} qr={qrDataUrl} />
+      <CardPrint c={card} printRef={cardPrintRef} qr={qrDataUrl} />
 
       {/* Tab switcher */}
       <div className="flex gap-2 mb-10">
@@ -596,7 +645,7 @@ export default function TemplateEditor() {
           <h3 className="text-lg font-bold mb-6" style={{ color: "var(--navy)" }}>
             Preview
           </h3>
-          {tab === "flyer" ? <FlyerPreview f={flyer} /> : <CardPreview c={card} />}
+          {tab === "flyer" ? <FlyerPreview f={flyer} qr={qrDataUrl} /> : <CardPreview c={card} qr={qrDataUrl} />}
         </div>
       </div>
     </div>
